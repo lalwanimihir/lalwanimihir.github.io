@@ -1,135 +1,190 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { CopyEmail } from "@/components/copy-email";
+import { MotionToggle } from "@/components/motion-toggle";
+import { ProjectArt } from "@/components/project-art";
+import { RequestFlow } from "@/components/request-flow";
 import { jobs, projects, site, skills } from "@/lib/content";
 
 const links = ["About", "Skills", "Experience", "Projects", "Contact"];
+const vars = (values: Record<string, string | number>) => values as CSSProperties;
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ title, lead, children }: { title: string; lead: string; children: ReactNode }) {
   const id = title.toLowerCase();
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 border-t border-line py-14 sm:py-16">
-      <h2 id={`${id}-title`} className="mb-8 text-2xl font-bold tracking-tight sm:text-3xl">{title}</h2>
+    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-6xl px-5 py-20 sm:py-28">
+      <div data-reveal className="mb-12">
+        <h2 id={`${id}-title`} className="text-4xl font-bold tracking-tight sm:text-5xl">{title}</h2>
+        <p className="mt-3 text-lg text-soft">{lead}</p>
+      </div>
       {children}
     </section>
   );
 }
 
-function Tags({ items }: { items: string[] }) {
+function Chips({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
-      {items.map((item) => (
-        <li key={item} className="rounded-full border border-line px-3 py-1 text-sm text-soft">{item}</li>
-      ))}
+      {items.map((item) => <li key={item} className="chip">{item}</li>)}
     </ul>
   );
 }
 
+function AnimatedName() {
+  let i = 0;
+  return (
+    <h1 className="text-[clamp(3.2rem,11vw,6.5rem)] leading-[0.95] font-extrabold tracking-tight">
+      <span className="sr-only">{site.name}</span>
+      <span aria-hidden="true">
+        {site.name.split(" ").map((word) => (
+          <span key={word} className="block">
+            {[...word].map((letter) => (
+              <span key={i} className="letter-box"><span className="letter" style={vars({ "--i": i++ })}>{letter}</span></span>
+            ))}
+          </span>
+        ))}
+      </span>
+    </h1>
+  );
+}
+
 export default function Home() {
+  const moving = skills.flatMap((s) => s.items).filter((_, n) => n % 2 === 0);
+
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-20 focus:bg-card focus:p-3">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-card focus:p-3">
         Skip to content
       </a>
+      <div className="progress" aria-hidden="true" />
 
-      <header className="sticky top-0 z-10 border-b border-line bg-page">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 px-5 py-2 sm:py-3">
-          <a href="#main" className="py-1 font-bold">{site.name}</a>
-          <nav aria-label="Main">
-            <ul className="flex flex-wrap gap-x-4 text-sm sm:gap-x-6">
-              {links.map((link) => (
-                <li key={link}>
-                  <a href={`#${link.toLowerCase()}`} className="inline-block py-1.5 text-soft hover:text-accent hover:underline">{link}</a>
-                </li>
-              ))}
+      <header className="sticky top-0 z-30 border-b border-line bg-page/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-5 px-5 py-2.5">
+          <a href="#main" aria-label={`${site.name}, back to top`} className="hidden font-mono font-bold sm:block"><span className="mix-text">&lt;ML /&gt;</span></a>
+          <nav aria-label="Main" className="w-full sm:w-auto">
+            <ul className="flex justify-between text-[0.82rem] sm:gap-7 sm:text-[0.95rem]">
+              {links.map((link) => <li key={link}><a href={`#${link.toLowerCase()}`} className="nav-link inline-block">{link}</a></li>)}
             </ul>
           </nav>
         </div>
       </header>
 
-      <main id="main" tabIndex={-1} className="mx-auto max-w-5xl scroll-mt-24 px-5 outline-none">
-        <div className="py-20 sm:py-28">
-          <p className="mb-4 text-soft">{site.place}</p>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">{site.name}</h1>
-          <p className="mt-4 text-xl text-accent sm:text-2xl">{site.role}</p>
-          <p className="mt-6 max-w-2xl text-lg text-soft">
-            I build web apps from the database to the screen, with C#, ASP.NET Core, React and TypeScript.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#projects" className="rounded-lg bg-accent px-5 py-3 font-semibold text-on-accent hover:opacity-90">See my projects</a>
-            <a href={`mailto:${site.email}`} className="rounded-lg border border-line bg-card px-5 py-3 font-semibold hover:border-accent">Email me</a>
+      <main id="main" tabIndex={-1} className="outline-none">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 lg:min-h-[calc(100svh-8rem)] lg:grid-cols-[1.2fr_1fr] lg:py-10">
+          <div>
+            <p className="enter mb-6 inline-flex items-center gap-3 rounded-full border border-line bg-card px-4 py-1.5 text-sm text-soft">
+              <span className="live size-2 rounded-full bg-ok" aria-hidden="true" />{site.place}
+            </p>
+            <AnimatedName />
+            <p className="enter mt-6 text-2xl font-semibold sm:text-3xl" style={vars({ "--d": "0.7s" })}>
+              <span className="shine">{site.role}</span>
+            </p>
+            <p className="enter mt-5 max-w-xl text-lg text-soft" style={vars({ "--d": "0.85s" })}>
+              I build web apps from the database to the screen, with C#, ASP.NET Core, React and TypeScript.
+            </p>
+            <div className="enter mt-9 flex flex-wrap gap-3" style={vars({ "--d": "1s" })}>
+              <a href="#projects" className="btn btn-main">See my projects <span aria-hidden="true">→</span></a>
+              <a href={`mailto:${site.email}`} className="btn btn-line">Email me</a>
+            </div>
+          </div>
+          <div className="enter order-first min-w-0 lg:order-none" style={vars({ "--d": "0.3s" })}>
+            <div className="portrait">
+              <img src="/mihir-800.webp" srcSet="/mihir-480.webp 480w, /mihir-800.webp 800w" sizes="(min-width: 64rem) 25rem, 60vw"
+                width={800} height={800} fetchPriority="high" alt={`Portrait of ${site.name}`} />
+              {["C#", ".NET", "React", "TypeScript"].map((tag, n) => (
+                <span key={tag} className={`float float-${n}`} aria-hidden="true">{tag}</span>
+              ))}
+            </div>
+            <div className="mt-8 flex justify-center"><MotionToggle /></div>
           </div>
         </div>
 
-        <Section title="About">
-          <div className="max-w-3xl space-y-4 text-lg text-soft">
-            <p>
-              I am a Full Stack Developer at Step2Gen Technologies. I build enterprise SaaS products with .NET and React.
-            </p>
-            <p>
-              I work on REST APIs, Clean Architecture, multi-tenancy, secure login and Stripe payments. I also use Claude and
-              MCP for AI-assisted development.
-            </p>
-            <p>The projects below are my own open-source work. They contain no client code.</p>
+        <div className="marquee border-y border-line py-5 text-xl font-semibold text-soft" aria-hidden="true">
+          <div>{[...moving, ...moving].map((item, n) => <span key={n}>{item}</span>)}</div>
+        </div>
+
+        <Section title="About" lead="Who I am and what I do.">
+          <div className="grid gap-5 md:grid-cols-2">
+            <div data-reveal className="spot p-7 sm:p-9">
+              <p className="text-2xl leading-snug font-semibold sm:text-3xl">
+                I am a Full Stack Developer at <span className="mix-text">Step2Gen Technologies</span>. I build enterprise SaaS products with .NET and React.
+              </p>
+            </div>
+            <div data-reveal className="min-w-0 md:row-span-3" style={vars({ "--i": 1 })}><RequestFlow /></div>
+            <div data-reveal className="spot p-7" style={vars({ "--i": 1 })}>
+              <p className="text-lg text-soft">
+                I work on REST APIs, Clean Architecture, multi-tenancy, secure login and Stripe payments. I also use Claude and MCP for AI-assisted development.
+              </p>
+            </div>
+            <div data-reveal className="spot p-7" style={vars({ "--i": 2 })}>
+              <p className="text-lg text-soft">The projects below are my own open-source work. They contain no client code.</p>
+            </div>
           </div>
         </Section>
 
-        <Section title="Skills">
-          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            {skills.map(({ group, items }) => (
-              <div key={group}>
-                <dt className="mb-3 font-semibold">{group}</dt>
-                <dd><Tags items={items} /></dd>
+        <Section title="Skills" lead="The tools I use, from the database to the screen.">
+          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {skills.map(({ group, items }, n) => (
+              <div key={group} data-reveal className="spot p-6" style={vars({ "--i": n % 4 })}>
+                <dt className="mb-4 text-lg font-bold">{group}</dt>
+                <dd><Chips items={items} /></dd>
               </div>
             ))}
           </dl>
         </Section>
 
-        <Section title="Experience">
-          <ol className="space-y-10">
+        <Section title="Experience" lead="From trainee to full stack developer at one company.">
+          <ol className="timeline space-y-12">
             {jobs.map((job) => (
-              <li key={job.title} className="border-l-2 border-accent pl-5">
-                <h3 className="text-lg font-semibold">{job.title}</h3>
-                <p className="mb-3 text-soft">Step2Gen Technologies, Mohali · {job.time}</p>
-                <ul className="list-disc space-y-1.5 pl-5 text-soft">
-                  {job.points.map((point) => <li key={point}>{point}</li>)}
-                </ul>
+              <li key={job.title}>
+                <div data-reveal className="grid gap-4 md:grid-cols-[14rem_1fr] md:gap-8">
+                  <p className="font-mono text-sm text-react md:pt-1.5">{job.time}</p>
+                  <div>
+                    <h3 className="text-2xl font-bold">{job.title}</h3>
+                    <p className="mb-4 text-soft">Step2Gen Technologies, Mohali</p>
+                    <ul className="list-disc space-y-2 pl-5 text-soft marker:text-net">
+                      {job.points.map((point) => <li key={point}>{point}</li>)}
+                    </ul>
+                  </div>
+                </div>
               </li>
             ))}
           </ol>
         </Section>
 
-        <Section title="Projects">
-          <ul className="grid gap-5 lg:grid-cols-3">
-            {projects.map((project) => (
-              <li key={project.repo} className="flex flex-col rounded-xl border border-line bg-card p-6">
-                <h3 className="text-lg font-semibold">{project.name}</h3>
-                <p className="mt-2 mb-5 text-soft">{project.text}</p>
-                <Tags items={project.tags} />
-                <a href={`${site.github}/${project.repo}`} className="mt-auto inline-block pt-6 font-semibold text-accent underline underline-offset-4">
-                  View code<span className="sr-only"> of {project.name} on GitHub</span>
-                </a>
+        <Section title="Projects" lead="Three open-source projects, with tests and CI.">
+          <ul className="space-y-8">
+            {projects.map((project, n) => (
+              <li key={project.repo} data-reveal>
+                <div className="spot grid items-center md:grid-cols-2">
+                  <div className={`bg-[#0c0f18] p-4 sm:p-8 ${n % 2 ? "md:order-2" : ""}`}><ProjectArt repo={project.repo} /></div>
+                  <div className="p-7 sm:p-10">
+                    <h3 className="text-2xl font-bold sm:text-3xl">{project.name}</h3>
+                    <p className="mt-4 mb-6 text-lg text-soft">{project.text}</p>
+                    <Chips items={project.tags} />
+                    <a href={`${site.github}/${project.repo}`} className="btn btn-line mt-8">
+                      View code<span className="sr-only"> of {project.name} on GitHub</span> <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </div>
               </li>
             ))}
           </ul>
         </Section>
 
-        <Section title="Contact">
-          <ul className="space-y-3 text-lg">
-            {[
-              ["Email", site.email, `mailto:${site.email}`],
-              ["LinkedIn", "mihir-lalwani", site.linkedin],
-              ["GitHub", "lalwanimihir", site.github],
-            ].map(([label, text, href]) => (
-              <li key={label} className="flex flex-wrap gap-x-3">
-                <span className="w-24 text-soft">{label}</span>
-                <a href={href} className="break-all text-accent underline underline-offset-4">{text}</a>
-              </li>
-            ))}
-          </ul>
+        <Section title="Contact" lead="Have a job or a project in mind? Write to me.">
+          <div data-reveal className="spot p-8 sm:p-14">
+            <a href={`mailto:${site.email}`} className="mix-text text-[clamp(1.05rem,4.6vw,2.6rem)] font-bold break-all underline decoration-2 underline-offset-8">{site.email}</a>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <CopyEmail email={site.email} />
+              <a href={site.linkedin} className="btn btn-line">LinkedIn <span aria-hidden="true">→</span></a>
+              <a href={site.github} className="btn btn-line">GitHub <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </Section>
       </main>
 
-      <footer className="mx-auto max-w-5xl border-t border-line px-5 py-8 text-sm text-soft">
-        © {site.name}. Built with Next.js, TypeScript and Tailwind CSS.
+      <footer className="border-t border-line">
+        <p className="mx-auto max-w-6xl px-5 py-8 text-sm text-soft">© {site.name}. Built with Next.js, TypeScript and Tailwind CSS.</p>
       </footer>
     </>
   );
