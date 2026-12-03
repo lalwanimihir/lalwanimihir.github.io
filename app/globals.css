@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+}
+
+:root {
+  color-scheme: light dark;
+  --page: #f7f9f8;
+  --card: #ffffff;
+  --ink: #14211f;
+  --soft: #4a5a57;
+  --line: #d5dedb;
+  --accent: #0f5c56;
+  --on-accent: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e1615;
+    --card: #15201e;
+    --ink: #eaf2f0;
+    --soft: #a9bab6;
+    --line: #2a3936;
+    --accent: #6fd3c7;
+    --on-accent: #0e1615;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
