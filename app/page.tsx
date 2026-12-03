@@ -1,9 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
+import { CountUp } from "@/components/count-up";
 import { CopyEmail } from "@/components/copy-email";
 import { MotionToggle } from "@/components/motion-toggle";
 import { ProjectArt } from "@/components/project-art";
 import { RequestFlow } from "@/components/request-flow";
-import { jobs, projects, site, skills } from "@/lib/content";
+import { education, jobs, projects, site, skills } from "@/lib/content";
 
 const links = ["About", "Skills", "Experience", "Projects", "Contact"];
 const vars = (values: Record<string, string | number>) => values as CSSProperties;
@@ -112,7 +113,7 @@ export default function Home() {
             <div data-reveal className="min-w-0 md:row-span-3" style={vars({ "--i": 1 })}><RequestFlow /></div>
             <div data-reveal className="spot p-7" style={vars({ "--i": 1 })}>
               <p className="text-lg text-soft">
-                I work on REST APIs, Clean Architecture, multi-tenancy, secure login and Stripe payments. I also use Claude and MCP for AI-assisted development.
+                I work on REST APIs, Clean Architecture, multi-tenancy, SQL performance tuning and test automation. I also use Claude and MCP for AI-assisted development.
               </p>
             </div>
             <div data-reveal className="spot p-7" style={vars({ "--i": 2 })}>
@@ -133,6 +134,32 @@ export default function Home() {
         </Section>
 
         <Section title="Experience" lead="From trainee to full stack developer at one company.">
+          <div className="mb-16 grid gap-5 md:grid-cols-3">
+            <div data-reveal className="spot p-7">
+              <p className="stat"><CountUp to={75} />%</p>
+              <p className="mt-2 text-lg font-semibold">less SQL query time</p>
+              <div className="mt-6 space-y-3 font-mono text-sm text-soft">
+                <div>Nested subqueries<div className="bar" /></div>
+                <div>CTEs<div className="bar bar-short" /></div>
+              </div>
+            </div>
+            <div data-reveal className="spot p-7" style={vars({ "--i": 1 })}>
+              <p className="stat"><CountUp to={4} /></p>
+              <p className="mt-2 text-lg font-semibold">WinForms modules with automated UI tests</p>
+              <div className="mt-6 grid grid-cols-4 gap-3" aria-hidden="true">
+                {[0, 1, 2, 3].map((n) => <span key={n} className="tick" style={vars({ "--n": n })}>✓</span>)}
+              </div>
+            </div>
+            <div data-reveal className="spot p-7" style={vars({ "--i": 2 })}>
+              <p className="stat"><CountUp to={projects.reduce((sum, p) => sum + p.tests, 0)} /></p>
+              <p className="mt-2 text-lg font-semibold">tests in my open-source projects</p>
+              <ul className="mt-6 space-y-3 text-sm text-soft">
+                {projects.map((p) => (
+                  <li key={p.repo} className="flex justify-between gap-3"><span>{p.name}</span><span className="font-mono text-react">{p.tests}</span></li>
+                ))}
+              </ul>
+            </div>
+          </div>
           <ol className="timeline space-y-12">
             {jobs.map((job) => (
               <li key={job.title}>
@@ -149,6 +176,14 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          <div data-reveal className="spot mt-16 grid gap-3 p-7 sm:p-9 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <h3 className="text-2xl font-bold">Education</h3>
+              <p className="mt-3 text-lg">{education.degree}</p>
+              <p className="text-soft">{education.school}</p>
+            </div>
+            <p className="font-mono text-sm text-react">{education.time}</p>
+          </div>
         </Section>
 
         <Section title="Projects" lead="Three open-source projects, with tests and CI.">

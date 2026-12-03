@@ -102,6 +102,14 @@ body { overflow-x: clip; }
 .timeline > li { position: relative; }
 .timeline > li::before { content: ""; position: absolute; z-index: 1; left: -2.25rem; top: 0.45rem; width: 1rem; height: 1rem; border-radius: 50%; background: #0a0c14; border: 3px solid #a38bff; }
 
+/* Result cards */
+.stat { width: max-content; font-size: 4rem; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; background: var(--mix); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.bar { height: 0.6rem; margin-top: 0.4rem; border-radius: 999px; background: #56608a; transform-origin: left; transition: transform 1.3s var(--ease) 0.3s; }
+.bar-short { width: 25%; background: #7de2a8; }
+.tick { display: grid; place-items: center; aspect-ratio: 1; max-width: 4rem; border: 1px solid #7de2a866; border-radius: 0.8rem; color: #7de2a8; font-size: 1.4rem; transition: opacity 0.4s, transform 0.4s var(--ease); transition-delay: calc(var(--n) * 220ms + 400ms); }
+.js[data-motion="on"] [data-reveal]:not(.in) .bar { transform: scaleX(0); }
+.js[data-motion="on"] [data-reveal]:not(.in) .tick { opacity: 0; transform: scale(0.2); }
+
 /* Project pictures */
 .art { width: 100%; height: auto; display: block; }
 .art text { font-family: "JetBrains Mono Variable", monospace; font-size: 11px; fill: #aab0c4; }
@@ -143,5 +151,6 @@ html:not(.js) .motion-toggle { display: none; }
   html:not(.js) *, html:not(.js) *::before, html:not(.js) *::after { animation: none !important; transition: none !important; }
 }
 @media print {
+  .js[data-motion="on"] [data-reveal] :is(.bar, .tick) { opacity: 1 !important; transform: none !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
 }

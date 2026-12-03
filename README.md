@@ -31,7 +31,7 @@ Open http://localhost:3000.
 
 | What | Where |
 |---|---|
-| Skills, jobs, projects and links | `lib/content.ts` |
+| Skills, jobs, education, projects and links | `lib/content.ts` |
 | Layout and the other text | `app/page.tsx` |
 | Colors and animations | `app/globals.css` |
 | Moving parts and project pictures | `components/` |
